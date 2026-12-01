@@ -10,6 +10,7 @@ use App\Models\GastoMensual;
 use App\Models\MetodoPago;
 use App\Services\BcvService;
 use App\Services\ResumenMensualService;
+use App\Services\ServicioService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,6 +23,7 @@ final class GastoDashboardController extends Controller
     public function __construct(
         private readonly BcvService $bcvService,
         private readonly ResumenMensualService $resumenes,
+        private readonly ServicioService $servicios,
     ) {}
 
     public function index(Request $request): View
@@ -72,7 +74,7 @@ final class GastoDashboardController extends Controller
     public function destroy(Gasto $gasto): RedirectResponse
     {
         $nombre = $gasto->servicio;
-        $gasto->delete();
+        $this->servicios->eliminar($gasto);
 
         return redirect()->route('gastos.servicios')
             ->with('success', "Servicio '{$nombre}' eliminado.");
@@ -80,9 +82,9 @@ final class GastoDashboardController extends Controller
 
     public function toggleActivo(Gasto $gasto): RedirectResponse
     {
-        $gasto->update(['activo' => ! $gasto->activo]);
+        $activo = $this->servicios->alternarEstado($gasto);
 
-        $estado = $gasto->activo ? 'activado' : 'desactivado';
+        $estado = $activo ? 'activado' : 'desactivado';
 
         return redirect()->route('gastos.servicios')
             ->with('success', "Servicio '{$gasto->servicio}' {$estado}.");
