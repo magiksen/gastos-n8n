@@ -184,7 +184,7 @@ final class GestionServiciosMensualesTest extends TestCase
         $this->actingAs($this->user)
             ->get(route('gastos.index', ['mes' => 12, 'anio' => 2026]))
             ->assertOk()
-            ->assertViewHas('resumen', fn (ResumenMensual $resumen): bool => $resumen->mensuales->pluck('gasto.servicio')->all() === ['Dominio Viejo']);
+            ->assertViewHas('resumen', fn (ResumenMensual $resumen): bool => $resumen->mensuales->pluck('gasto.servicio')->all() === ['Dominio Viejo', 'Internet']);
 
         $this->actingAs($this->user)
             ->get(route('gastos.index', ['mes' => 1, 'anio' => 2027]))
