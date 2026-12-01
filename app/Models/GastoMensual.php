@@ -35,7 +35,7 @@ final class GastoMensual extends Model
 
     public function gasto(): BelongsTo
     {
-        return $this->belongsTo(Gasto::class, 'gasto_id');
+        return $this->belongsTo(Gasto::class, 'gasto_id')->withTrashed();
     }
 
     public function metodoPago(): BelongsTo
